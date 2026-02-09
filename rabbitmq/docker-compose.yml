@@ -1,0 +1,22 @@
+version: '3.8'
+#Prefira o docker-compose na raiz do projeto, onde estão os serviços api e consumer, para garantir que as dependências sejam resolvidas corretamente. Este docker-compose é mais para referência ou uso isolado do RabbitMQ.
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: mercury-rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  rabbitmq_data:
