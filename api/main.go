@@ -22,7 +22,7 @@ type StockRequest struct {
 var ch *amqp.Channel
 
 func priceUpdate(w http.ResponseWriter, r *http.Request) {
-	if r.Method != "POST" {
+	if r.Method != "POST" && r.Method != "PUT" {
 		http.Error(w, `{"error":"method not allowed"}`, http.StatusMethodNotAllowed)
 		return
 	}
@@ -67,7 +67,7 @@ func priceUpdate(w http.ResponseWriter, r *http.Request) {
 }
 
 func stockUpdate(w http.ResponseWriter, r *http.Request) {
-	if r.Method != "POST" {
+	if r.Method != "POST" && r.Method != "PUT" {
 		http.Error(w, `{"error":"method not allowed"}`, http.StatusMethodNotAllowed)
 		return
 	}
